@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página con secciones horizontales</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 40px;
+        }
+
+        /* Botón esquina superior derecha */
+        .back-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #000;
+            color: #fff;
+            padding: 8px 14px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .back-button:hover {
+            background-color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 80px auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        .section {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            flex: 1; /* todas del mismo tamaño */
+        }
+
+        .section h3 {
+            margin-top: 0;
+        }
+
+        /* Responsive: en pantallas chicas vuelve a columna */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Botón para volver al menú principal -->
+<a href="{% url 'home' %}" class="back-button">Menú principal</a>
+
+<div class="container">
+
+    <div class="section">
+        <h3>Sección 1</h3>
+        <p>Primer texto de la primera sección.</p>
+    </div>
+
+    <div class="section">
+        <h3>Sección 2</h3>
+        <p>Segundo texto de la segunda sección.</p>
+    </div>
+
+    <div class="section">
+        <h3>Sección 3</h3>
+        <p>Tercer texto de la tercera sección.</p>
+    </div>
+
+</div>
+
+</body>
+</html>

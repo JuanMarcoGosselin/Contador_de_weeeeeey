@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contador de palabras</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            width: 340px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        input, textarea, button {
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        button {
+            background-color: #000;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 16px;
+        }
+
+        .btn:hover {
+            background: #333;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-size: 14px;
+            background: #f0f0f0;
+            padding: 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h3>Contador de palabras</h3>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Texto corto: referencia / etiqueta -->
+        <input
+            type="text"
+            name="short_text"
+            placeholder="Etiqueta o referencia"
+            value="{{ short_text }}"
+        >
+
+        <!-- Texto largo: el que se analiza -->
+        <textarea
+            name="long_text"
+            placeholder="Escribe aquí el texto largo..."
+        ></textarea>
+
+        <button type="submit">Contar palabras</button>
+    </form>
+
+    {% if word_count is not None %}
+        <div class="result">
+            El texto largo contiene
+            <strong>{{ word_count }}</strong>
+            palabras.
+        </div>
+    {% endif %}
+
+</div>
+
+<!-- Navegación -->
+<a href="{% url 'Leaderboard' %}" class="btn">
+    Ir a página secundaria
+</a>
+
+</body>
+</html>
